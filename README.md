@@ -8,7 +8,8 @@ is upstream's `v1.34.0` plus one kubex delta, kept in one place each:
 - `linux-6.18.defconfig`: the block at the end, for diskless boot, physical
   NICs and disks ([docs/specs.md](../../docs/specs.md) §2.5).
 - `package/kubex-zfs`: Buildroot's `zfs` package without its udev
-  dependency, enabled in `nerves_defconfig` (§2.10.5).
+  dependency, enabled in `nerves_defconfig` (§2.10.5), along with util-linux
+  `wipefs`, which guards pool creation (§2.10.3).
 - `stage1/` and `package/kubex-stage1`: the stage-1 initramfs (§2.4). The
   package builds a static busybox and `gen_init_cpio`; `post-createfs.sh` runs
   `stage1/mkstage1.sh` to write `images/stage1.cpio.zst` and
