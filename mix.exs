@@ -113,6 +113,7 @@ defmodule KubexSystemX8664.MixProject do
       "Config.in",
       "external.mk",
       "package",
+      "stage1",
       "CHANGELOG.md",
       "fwup-ops.conf",
       "fwup.conf",

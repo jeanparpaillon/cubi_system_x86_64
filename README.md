@@ -9,6 +9,12 @@ is upstream's `v1.34.0` plus one kubex delta, kept in one place each:
   NICs and disks ([docs/specs.md](../../docs/specs.md) §2.5).
 - `package/kubex-zfs`: Buildroot's `zfs` package without its udev
   dependency, enabled in `nerves_defconfig` (§2.10.5).
+- `stage1/` and `package/kubex-stage1`: the stage-1 initramfs (§2.4). The
+  package builds a static busybox and `gen_init_cpio`; `post-createfs.sh` runs
+  `stage1/mkstage1.sh` to write `images/stage1.cpio.zst` and
+  `images/stage1-dev.cpio.zst`.
+- `post-build.sh`, block at the end: removes what OpenZFS installs but a node
+  never runs (test suite, headers, dracut/udev/zed files).
 - `Config.in` and `external.mk`: wire `package/` into Buildroot.
 
 Remotes: `upstream` is nerves-project/nerves_system_x86_64. There is no

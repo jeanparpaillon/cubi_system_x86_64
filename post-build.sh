@@ -42,3 +42,28 @@ ln -sf ops.fw $TARGET_DIR/usr/share/fwup/revert.fw
 
 # Copy the fwup includes to the images dir
 cp -rf $NERVES_DEFCONFIG_DIR/fwup_include $BINARIES_DIR
+
+# kubex: keep only what a node uses from OpenZFS (package/kubex-zfs). `make
+# install` also ships its test suite (~34 MB), kernel headers, and the
+# dracut/initramfs-tools/udev/sudoers integration and zed scripts of a
+# distribution, none of which runs here: no init system, no udev, no package
+# manager. Done here rather than in a package hook so that it also applies to
+# incremental builds.
+rm -rf \
+    $TARGET_DIR/usr/share/zfs \
+    $TARGET_DIR/usr/src/zfs-* \
+    $TARGET_DIR/usr/lib/dracut \
+    $TARGET_DIR/usr/share/initramfs-tools \
+    $TARGET_DIR/lib/udev \
+    $TARGET_DIR/etc/sudoers.d/zfs \
+    $TARGET_DIR/etc/default/zfs \
+    $TARGET_DIR/etc/zfs/zed.d \
+    $TARGET_DIR/etc/zfs/zpool.d \
+    $TARGET_DIR/etc/zfs/vdev_id.conf.*.example \
+    $TARGET_DIR/usr/libexec/zfs \
+    $TARGET_DIR/usr/sbin/zed \
+    $TARGET_DIR/usr/sbin/ztest \
+    $TARGET_DIR/usr/sbin/zinject \
+    $TARGET_DIR/usr/sbin/zhack \
+    $TARGET_DIR/usr/bin/raidz_test \
+    $TARGET_DIR/usr/bin/zvol_wait

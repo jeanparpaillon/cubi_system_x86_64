@@ -1,0 +1,14 @@
+config BR2_PACKAGE_KUBEX_STAGE1
+	bool "kubex-stage1"
+	depends on BR2_LINUX_KERNEL
+	depends on BR2_USE_MMU
+	select BR2_PACKAGE_HOST_ZSTD
+	help
+	  The pieces of the kubex stage-1 initramfs (kubex
+	  docs/specs.md §2.4): a small static busybox, from Buildroot's
+	  busybox source with its own configuration, and the kernel's
+	  gen_init_cpio. post-createfs.sh assembles them with
+	  stage1/init into images/stage1.cpio.zst.
+
+	  The system's own busybox is dynamically linked; stage-1 runs
+	  before any library can be found.
