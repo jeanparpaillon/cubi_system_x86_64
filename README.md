@@ -1,8 +1,19 @@
-# Generic x86_64 System
+# kubex x86_64 System
 
-[![Hex version](https://img.shields.io/hexpm/v/nerves_system_x86_64.svg "Hex version")](https://hex.pm/packages/nerves_system_x86_64)
-[![CI](https://github.com/nerves-project/nerves_system_x86_64/actions/workflows/ci.yml/badge.svg)](https://github.com/nerves-project/nerves_system_x86_64/actions/workflows/ci.yml)
-[![REUSE status](https://api.reuse.software/badge/github.com/nerves-project/nerves_system_x86_64)](https://api.reuse.software/info/github.com/nerves-project/nerves_system_x86_64)
+`kubex_system_x86_64` is a fork of
+[nerves_system_x86_64](https://github.com/nerves-project/nerves_system_x86_64)
+v1.34.0 (commit `ec0f503d173f70d3e96d9e85b367caa71bd70fc0`), vendored into the kubex umbrella. The kubex
+delta is small and kept in one place each:
+
+- `linux-6.18.defconfig`: the block at the end, for diskless boot, physical
+  NICs and disks ([docs/specs.md](../../docs/specs.md) §2.5).
+- `package/kubex-zfs`: Buildroot's `zfs` package without its udev
+  dependency, enabled in `nerves_defconfig` (§2.10.5).
+- `Config.in` and `external.mk`: wire `package/` into Buildroot.
+
+Upstream releases are merged by hand. The rest of this README is upstream's.
+
+## Upstream README
 
 This is the base Nerves System configuration for a generic x86_64 system that
 can be run with Qemu. It can be used as a base for real x86_64 systems, but it

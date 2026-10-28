@@ -1,9 +1,11 @@
-defmodule NervesSystemX8664.MixProject do
+defmodule KubexSystemX8664.MixProject do
   use Mix.Project
 
-  @github_organization "nerves-project"
-  @app :nerves_system_x86_64
-  @source_url "https://github.com/#{@github_organization}/#{@app}"
+  # A fork of nerves-project/nerves_system_x86_64 v1.34.0, vendored into the
+  # kubex umbrella (see README.md). The kubex delta: the diskless-boot kernel
+  # options and OpenZFS (docs/specs.md §2.5, §2.10.5).
+  @app :kubex_system_x86_64
+  @source_url "https://github.com/nerves-project/nerves_system_x86_64"
   @version Path.join(__DIR__, "VERSION")
            |> File.read!()
            |> String.trim()
@@ -12,6 +14,9 @@ defmodule NervesSystemX8664.MixProject do
     [
       app: @app,
       version: @version,
+      build_path: "../../_build",
+      deps_path: "../../deps",
+      lockfile: "../../mix.lock",
       # Because we're using OTP 27, we need to enforce Elixir 1.17 or later.
       elixir: "~> 1.17",
       compilers: Mix.compilers() ++ [:nerves_package],
@@ -41,9 +46,9 @@ defmodule NervesSystemX8664.MixProject do
   defp nerves_package do
     [
       type: :system,
-      artifact_sites: [
-        {:github_releases, "#{@github_organization}/#{@app}"}
-      ],
+      # No published artifact yet: kubex_fw builds this system locally
+      # (`nerves: [compile: true]`). Publishing is docs/testing.md §8.
+      artifact_sites: [],
       build_runner_opts: build_runner_opts(),
       platform: Nerves.System.BR,
       platform_config: [
@@ -56,7 +61,8 @@ defmodule NervesSystemX8664.MixProject do
         {"TARGET_ARCH", "x86_64"},
         {"TARGET_OS", "linux"},
         {"TARGET_ABI", "musl"},
-        {"TARGET_GCC_FLAGS", "-m64 -fstack-protector-strong -march=x86-64 -fPIE -pie -Wl,-z,now -Wl,-z,relro"}
+        {"TARGET_GCC_FLAGS",
+         "-m64 -fstack-protector-strong -march=x86-64 -fPIE -pie -Wl,-z,now -Wl,-z,relro"}
       ],
       checksum: package_files()
     ]
@@ -95,7 +101,7 @@ defmodule NervesSystemX8664.MixProject do
       links: %{
         "GitHub" => @source_url,
         "REUSE Compliance" =>
-          "https://api.reuse.software/info/github.com/#{@github_organization}/#{@app}"
+          "https://api.reuse.software/info/github.com/nerves-project/nerves_system_x86_64"
       }
     ]
   end
@@ -104,6 +110,9 @@ defmodule NervesSystemX8664.MixProject do
     [
       "fwup_include",
       "rootfs_overlay",
+      "Config.in",
+      "external.mk",
+      "package",
       "CHANGELOG.md",
       "fwup-ops.conf",
       "fwup.conf",

@@ -86,3 +86,27 @@ CONFIG_NLS_ASCII=y
 CONFIG_NLS_ISO8859_1=y
 CONFIG_NLS_UTF8=y
 CONFIG_CRYPTO_DEV_VIRTIO=y
+# --- kubex delta (docs/specs.md §2.5) -------------------------------------
+# Diskless boot: stage-1 initramfs, loop-mounted squashfs, all built in
+# because stage-1 runs before any module could load.
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_RD_ZSTD=y
+CONFIG_RD_XZ=y
+CONFIG_BLK_DEV_LOOP=y
+CONFIG_SQUASHFS_XZ=y
+CONFIG_SQUASHFS_ZSTD=y
+# iPXE on UEFI boots bzImage as an EFI image.
+CONFIG_EFI_STUB=y
+# Physical NICs, as modules: vintage_net brings the network up after BEAM.
+CONFIG_E1000=m
+CONFIG_E1000E=m
+CONFIG_IGB=m
+CONFIG_IGC=m
+CONFIG_IXGBE=m
+CONFIG_I40E=m
+CONFIG_R8169=m
+CONFIG_TIGON3=m
+# Disks for the ZFS pool (§2.10.5), as modules, loaded before the import.
+# sd_mod, virtio_blk and virtio_scsi are already built in.
+CONFIG_BLK_DEV_NVME=m
+CONFIG_SATA_AHCI=m
