@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# Prints this machine's ID (kubex docs/specs.md §2.6): the SMBIOS system UUID,
+# or, when the firmware leaves it blank, the MAC of the first network
+# interface without colons. erlinit uses it for the hostname, and
+# Nerves.Runtime.serial_number/0 for the serial number; kubex names its Erlang
+# node kubex@<ID>.
+#
+# It is not the cluster identity, which is the certificate a node gets when it
+# joins (§2.8). Plain sh only: the Nerves busybox has no tr or cut.
+
+uuid=$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)
+case "$uuid" in
+"" | 00000000-0000-0000-0000-000000000000 | ffffffff-ffff-ffff-ffff-ffffffffffff | FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF) ;;
+*)
+    echo "$uuid"
+    exit 0
+    ;;
+esac
+
+# The fallback only sees NICs whose driver is built in (virtio_net): erlinit
+# runs this before anything loads modules.
+for dev in /sys/class/net/*; do
+    [ "${dev##*/}" = lo ] && continue
+    mac=$(cat "$dev/address" 2>/dev/null)
+    case "$mac" in "" | 00:00:00:00:00:00) continue ;; esac
+    IFS=:
+    set -- $mac
+    echo "$1$2$3$4$5$6"
+    exit 0
+done
+
+echo "kubex-boardid: no SMBIOS UUID and no MAC address" >&2
+exit 1
