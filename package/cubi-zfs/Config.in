@@ -1,5 +1,5 @@
-config BR2_PACKAGE_KUBEX_ZFS
-	bool "kubex-zfs"
+config BR2_PACKAGE_CUBI_ZFS
+	bool "cubi-zfs"
 	depends on BR2_LINUX_KERNEL
 	depends on BR2_USE_MMU  # util-linux (libblkid)
 	depends on BR2_TOOLCHAIN_HAS_THREADS  # libtirpc

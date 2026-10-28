@@ -1,6 +1,6 @@
-# The stage-1 busybox (kubex docs/specs.md §2.4): only the applets
+# The stage-1 busybox (cubi docs/specs.md §2.4): only the applets
 # stage1/init uses, plus cat/ls/dmesg for the dev shell. Applied on top of
-# allnoconfig by kubex-stage1.mk; every line must end up =y.
+# allnoconfig by cubi-stage1.mk; every line must end up =y.
 CONFIG_STATIC=y
 CONFIG_BUSYBOX=y
 CONFIG_LONG_OPTS=y

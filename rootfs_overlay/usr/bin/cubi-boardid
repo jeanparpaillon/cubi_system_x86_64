@@ -1,10 +1,10 @@
 #!/bin/sh
 #
-# Prints this machine's ID (kubex docs/specs.md §2.6): the SMBIOS system UUID,
+# Prints this machine's ID (cubi docs/specs.md §2.6): the SMBIOS system UUID,
 # or, when the firmware leaves it blank, the MAC of the first network
 # interface without colons. erlinit uses it for the hostname, and
-# Nerves.Runtime.serial_number/0 for the serial number; kubex names its Erlang
-# node kubex@<ID>.
+# Nerves.Runtime.serial_number/0 for the serial number; cubi names its Erlang
+# node cubi@<ID>.
 #
 # It is not the cluster identity, which is the certificate a node gets when it
 # joins (§2.8). Plain sh only: the Nerves busybox has no tr or cut.
@@ -30,5 +30,5 @@ for dev in /sys/class/net/*; do
     exit 0
 done
 
-echo "kubex-boardid: no SMBIOS UUID and no MAC address" >&2
+echo "cubi-boardid: no SMBIOS UUID and no MAC address" >&2
 exit 1

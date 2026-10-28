@@ -1,10 +1,10 @@
-defmodule KubexSystemX8664.MixProject do
+defmodule CubiSystemX8664.MixProject do
   use Mix.Project
 
   # A fork of nerves-project/nerves_system_x86_64 v1.34.0, vendored into the
-  # kubex umbrella (see README.md). The kubex delta: the diskless-boot kernel
+  # cubi umbrella (see README.md). The cubi delta: the diskless-boot kernel
   # options and OpenZFS (docs/specs.md §2.5, §2.10.5).
-  @app :kubex_system_x86_64
+  @app :cubi_system_x86_64
   @source_url "https://github.com/nerves-project/nerves_system_x86_64"
   @version Path.join(__DIR__, "VERSION")
            |> File.read!()
@@ -46,7 +46,7 @@ defmodule KubexSystemX8664.MixProject do
   defp nerves_package do
     [
       type: :system,
-      # No published artifact yet: kubex_fw builds this system locally
+      # No published artifact yet: cubi_fw builds this system locally
       # (`nerves: [compile: true]`). Publishing is docs/testing.md §8.
       artifact_sites: [],
       build_runner_opts: build_runner_opts(),

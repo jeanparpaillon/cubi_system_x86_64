@@ -1,10 +1,10 @@
-config BR2_PACKAGE_KUBEX_STAGE1
-	bool "kubex-stage1"
+config BR2_PACKAGE_CUBI_STAGE1
+	bool "cubi-stage1"
 	depends on BR2_LINUX_KERNEL
 	depends on BR2_USE_MMU
 	select BR2_PACKAGE_HOST_ZSTD
 	help
-	  The pieces of the kubex stage-1 initramfs (kubex
+	  The pieces of the cubi stage-1 initramfs (cubi
 	  docs/specs.md §2.4): a small static busybox, from Buildroot's
 	  busybox source with its own configuration, and the kernel's
 	  gen_init_cpio. post-createfs.sh assembles them with

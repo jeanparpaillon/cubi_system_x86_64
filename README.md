@@ -1,16 +1,16 @@
-# kubex x86_64 System
+# cubi x86_64 System
 
-`kubex_system_x86_64` is a fork of
+`cubi_system_x86_64` is a fork of
 [nerves_system_x86_64](https://github.com/nerves-project/nerves_system_x86_64),
-kept as a git submodule of kubex (`apps/kubex_system_x86_64`). Branch `kubex`
-is upstream's `v1.34.0` plus one kubex delta, kept in one place each:
+kept as a git submodule of cubi (`apps/cubi_system_x86_64`). Branch `cubi`
+is upstream's `v1.34.0` plus one cubi delta, kept in one place each:
 
 - `linux-6.18.defconfig`: the block at the end, for diskless boot, physical
   NICs and disks ([docs/specs.md](../../docs/specs.md) §2.5).
-- `package/kubex-zfs`: Buildroot's `zfs` package without its udev
+- `package/cubi-zfs`: Buildroot's `zfs` package without its udev
   dependency, enabled in `nerves_defconfig` (§2.10.5), along with util-linux
   `wipefs`, which guards pool creation (§2.10.3).
-- `stage1/` and `package/kubex-stage1`: the stage-1 initramfs (§2.4). The
+- `stage1/` and `package/cubi-stage1`: the stage-1 initramfs (§2.4). The
   package builds a static busybox and `gen_init_cpio`; `post-createfs.sh` runs
   `stage1/mkstage1.sh` to write `images/stage1.cpio.zst` and
   `images/stage1-dev.cpio.zst`.
@@ -19,18 +19,18 @@ is upstream's `v1.34.0` plus one kubex delta, kept in one place each:
 - `Config.in` and `external.mk`: wire `package/` into Buildroot.
 
 Remotes: `upstream` is nerves-project/nerves_system_x86_64. There is no
-`origin` yet; `.gitmodules` in kubex records `../kubex_system_x86_64.git`,
-which resolves next to wherever kubex itself is hosted.
+`origin` yet; `.gitmodules` in cubi records `../cubi_system_x86_64.git`,
+which resolves next to wherever cubi itself is hosted.
 
 To take an upstream release:
 
 ```sh
 git fetch upstream --tags
-git merge vX.Y.Z          # on branch kubex; resolve the defconfig block if needed
+git merge vX.Y.Z          # on branch cubi; resolve the defconfig block if needed
 ```
 
-then bump `VERSION` (`X.Y.Z-kubex.N`) and check that `nerves_system_br`'s
-Buildroot still matches `package/kubex-zfs` against its own `package/zfs`.
+then bump `VERSION` (`X.Y.Z-cubi.N`) and check that `nerves_system_br`'s
+Buildroot still matches `package/cubi-zfs` against its own `package/zfs`.
 
 ## Upstream README
 

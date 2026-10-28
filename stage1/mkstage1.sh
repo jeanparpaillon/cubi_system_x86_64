@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Assembles the stage-1 initramfs (kubex docs/specs.md §2.4), called from
+# Assembles the stage-1 initramfs (cubi docs/specs.md §2.4), called from
 # post-createfs.sh:
 #
 #   mkstage1.sh BUSYBOX INIT_TEMPLATE GEN_INIT_CPIO WORK_DIR OUTPUT_DIR
@@ -10,8 +10,8 @@
 # archive is built with the kernel's gen_init_cpio, so /dev/console needs no
 # root, and with a fixed timestamp, so it is reproducible.
 #
-# /kubex is shipped empty: the kernel does not create parent directories when
-# it unpacks an initrd, so iPXE's `initrd … /kubex/token` needs it to exist.
+# /cubi is shipped empty: the kernel does not create parent directories when
+# it unpacks an initrd, so iPXE's `initrd … /cubi/token` needs it to exist.
 
 set -e
 
@@ -35,7 +35,7 @@ file /bin/busybox $BUSYBOX 0755 0 0
 dir /dev 0755 0 0
 nod /dev/console 0600 0 0 c 5 1
 file /init $WORK_DIR/init-$mode 0755 0 0
-dir /kubex 0700 0 0
+dir /cubi 0700 0 0
 dir /newroot 0755 0 0
 dir /proc 0555 0 0
 dir /sys 0555 0 0

@@ -1,5 +1,5 @@
 #!/bin/busybox sh
-# kubex stage-1 init (docs/specs.md §2.4).
+# cubi stage-1 init (docs/specs.md §2.4).
 #
 # Loop-mounts /rootfs.squashfs read-only, puts a tmpfs on /root, carries the
 # join token across, and switch_roots to erlinit. mkstage1.sh replaces the
@@ -16,12 +16,12 @@ export PATH=/bin
 umask 077
 
 fail() {
-    echo "kubex stage-1: $*"
+    echo "cubi stage-1: $*"
     if [ "$MODE" = dev ]; then
-        echo "kubex stage-1: dev build, dropping to a shell"
+        echo "cubi stage-1: dev build, dropping to a shell"
         exec /bin/busybox sh
     fi
-    echo "kubex stage-1: rebooting in $FAIL_DELAY s"
+    echo "cubi stage-1: rebooting in $FAIL_DELAY s"
     sleep "$FAIL_DELAY"
     reboot -f
 }
@@ -42,12 +42,12 @@ mount -t tmpfs -o mode=0700,nodev,nosuid tmpfs /newroot/root ||
 
 # The join token arrives as an initrd file and dies with the initramfs:
 # move it to the tmpfs, readable by root only (§2.8.2). Never print it.
-if [ -e /kubex/token ]; then
-    mkdir -m 0700 /newroot/root/.kubex &&
-        cp /kubex/token /newroot/root/.kubex/token &&
-        chmod 0400 /newroot/root/.kubex/token ||
-        fail "cannot move the join token to /root/.kubex"
-    rm -f /kubex/token
+if [ -e /cubi/token ]; then
+    mkdir -m 0700 /newroot/root/.cubi &&
+        cp /cubi/token /newroot/root/.cubi/token &&
+        chmod 0400 /newroot/root/.cubi/token ||
+        fail "cannot move the join token to /root/.cubi"
+    rm -f /cubi/token
 fi
 
 mount --move /dev /newroot/dev || fail "cannot move /dev into the rootfs"

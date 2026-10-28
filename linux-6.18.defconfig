@@ -86,7 +86,7 @@ CONFIG_NLS_ASCII=y
 CONFIG_NLS_ISO8859_1=y
 CONFIG_NLS_UTF8=y
 CONFIG_CRYPTO_DEV_VIRTIO=y
-# --- kubex delta (docs/specs.md §2.5) -------------------------------------
+# --- cubi delta (docs/specs.md §2.5) -------------------------------------
 # Diskless boot: stage-1 initramfs, loop-mounted squashfs, all built in
 # because stage-1 runs before any module could load.
 CONFIG_BLK_DEV_INITRD=y

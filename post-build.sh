@@ -43,7 +43,7 @@ ln -sf ops.fw $TARGET_DIR/usr/share/fwup/revert.fw
 # Copy the fwup includes to the images dir
 cp -rf $NERVES_DEFCONFIG_DIR/fwup_include $BINARIES_DIR
 
-# kubex: keep only what a node uses from OpenZFS (package/kubex-zfs). `make
+# cubi: keep only what a node uses from OpenZFS (package/cubi-zfs). `make
 # install` also ships its test suite (~34 MB), kernel headers, and the
 # dracut/initramfs-tools/udev/sudoers integration and zed scripts of a
 # distribution, none of which runs here: no init system, no udev, no package

@@ -1,4 +1,4 @@
-# kubex-specific Buildroot packages. This directory is sourced by
+# cubi-specific Buildroot packages. This directory is sourced by
 # nerves_system_br as $NERVES_DEFCONFIG_DIR; external.mk includes the makefiles.
-source "$NERVES_DEFCONFIG_DIR/package/kubex-zfs/Config.in"
-source "$NERVES_DEFCONFIG_DIR/package/kubex-stage1/Config.in"
+source "$NERVES_DEFCONFIG_DIR/package/cubi-zfs/Config.in"
+source "$NERVES_DEFCONFIG_DIR/package/cubi-stage1/Config.in"
