@@ -1,9 +1,9 @@
 # kubex x86_64 System
 
 `kubex_system_x86_64` is a fork of
-[nerves_system_x86_64](https://github.com/nerves-project/nerves_system_x86_64)
-v1.34.0 (commit `ec0f503d173f70d3e96d9e85b367caa71bd70fc0`), vendored into the kubex umbrella. The kubex
-delta is small and kept in one place each:
+[nerves_system_x86_64](https://github.com/nerves-project/nerves_system_x86_64),
+kept as a git submodule of kubex (`apps/kubex_system_x86_64`). Branch `kubex`
+is upstream's `v1.34.0` plus one kubex delta, kept in one place each:
 
 - `linux-6.18.defconfig`: the block at the end, for diskless boot, physical
   NICs and disks ([docs/specs.md](../../docs/specs.md) §2.5).
@@ -11,7 +11,19 @@ delta is small and kept in one place each:
   dependency, enabled in `nerves_defconfig` (§2.10.5).
 - `Config.in` and `external.mk`: wire `package/` into Buildroot.
 
-Upstream releases are merged by hand. The rest of this README is upstream's.
+Remotes: `upstream` is nerves-project/nerves_system_x86_64. There is no
+`origin` yet; `.gitmodules` in kubex records `../kubex_system_x86_64.git`,
+which resolves next to wherever kubex itself is hosted.
+
+To take an upstream release:
+
+```sh
+git fetch upstream --tags
+git merge vX.Y.Z          # on branch kubex; resolve the defconfig block if needed
+```
+
+then bump `VERSION` (`X.Y.Z-kubex.N`) and check that `nerves_system_br`'s
+Buildroot still matches `package/kubex-zfs` against its own `package/zfs`.
 
 ## Upstream README
 
