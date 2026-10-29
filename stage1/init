@@ -1,8 +1,9 @@
 #!/bin/busybox sh
 # cubi stage-1 init (docs/specs.md §2.4).
 #
-# Loop-mounts /rootfs.squashfs read-only, puts a tmpfs on /root, carries the
-# join token across, and switch_roots to erlinit. mkstage1.sh replaces the
+# Checks /rootfs.squashfs against cubi.rootfs= when the cmdline has it,
+# loop-mounts it read-only, puts a tmpfs on /root, carries the join token
+# across, and switch_roots to erlinit. mkstage1.sh replaces the
 # @…@ placeholders.
 #
 # A failure prints a message and reboots after a delay, so iPXE retries. Only
@@ -33,6 +34,37 @@ mount -t sysfs sysfs /sys || fail "cannot mount /sys"
 mount -t devtmpfs devtmpfs /dev || fail "cannot mount /dev"
 
 [ -f /rootfs.squashfs ] || fail "no /rootfs.squashfs in the initramfs"
+
+# cubi.rootfs=sha256:<hex> pins the rootfs (§2.12.2): under a stock iPXE,
+# nothing else vouches for it. The last occurrence wins, as for the kernel's
+# own parameters. A pin that is there but malformed fails, never skips.
+pinned=no
+read -r cmdline </proc/cmdline
+set -f # no globbing of cmdline words
+for arg in $cmdline; do
+    case "$arg" in
+    cubi.rootfs=*) pinned=yes pin=${arg#cubi.rootfs=} ;;
+    esac
+done
+set +f
+
+if [ "$pinned" = no ]; then
+    echo "cubi stage-1: warning: no cubi.rootfs= on the cmdline, rootfs not checked"
+else
+    case "$pin" in
+    sha256:*) want=${pin#sha256:} ;;
+    *) fail "bad cubi.rootfs=: only sha256:<hex> is supported" ;;
+    esac
+    case "$want" in
+    *[!0-9a-f]*) fail "bad cubi.rootfs=: not lowercase hex" ;;
+    esac
+    [ ${#want} -eq 64 ] || fail "bad cubi.rootfs=: not 64 hex digits"
+
+    sum=$(sha256sum /rootfs.squashfs) || fail "cannot hash /rootfs.squashfs"
+    [ "${sum%% *}" = "$want" ] || fail "rootfs hash mismatch"
+    echo "cubi stage-1: rootfs sha256 ok"
+fi
+
 mount -t squashfs -o ro,loop /rootfs.squashfs /newroot ||
     fail "cannot loop-mount /rootfs.squashfs"
 [ -x /newroot/sbin/init ] || fail "no /sbin/init in the rootfs"
