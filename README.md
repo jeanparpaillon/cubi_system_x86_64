@@ -18,9 +18,14 @@ is upstream's `v1.34.0` plus one cubi delta, kept in one place each:
   never runs (test suite, headers, dracut/udev/zed files).
 - `Config.in` and `external.mk`: wire `package/` into Buildroot.
 
-Remotes: `upstream` is nerves-project/nerves_system_x86_64. There is no
-`origin` yet; `.gitmodules` in cubi records `../cubi_system_x86_64.git`,
-which resolves next to wherever cubi itself is hosted.
+Remotes: `origin` is jeanparpaillon/cubi_system_x86_64, a GitHub fork of
+`upstream`, nerves-project/nerves_system_x86_64. cubi's work is on branch
+`cubi`; the fork's `main` follows upstream. `.gitmodules` in cubi records
+`../cubi_system_x86_64.git`, which resolves next to cubi's own remote
+(jeanparpaillon/cubi), over https or ssh alike.
+
+Push `cubi` before pushing a cubi commit that moves the gitlink, or a fresh
+clone's `git submodule update --init` will not find the commit.
 
 To take an upstream release:
 
