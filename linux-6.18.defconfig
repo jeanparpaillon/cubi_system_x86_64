@@ -106,6 +106,18 @@ CONFIG_IXGBE=m
 CONFIG_I40E=m
 CONFIG_R8169=m
 CONFIG_TIGON3=m
+# The clouds of cubi milestone 4, in the same image for every provider:
+# EC2 Nitro (ena), and OVH bare metal's Intel E810 (ice), Broadcom (bnxt_en)
+# and Mellanox (mlx5_core). ice's DDP package is in the rootfs
+# (BR2_PACKAGE_LINUX_FIRMWARE_INTEL_ICE). ena and ice depend on PCI_MSI,
+# which the virtio-only stock defconfig leaves off; real NICs and NVMe want
+# MSI-X anyway, and virtio-pci uses it too once it is there.
+CONFIG_PCI_MSI=y
+CONFIG_ENA_ETHERNET=m
+CONFIG_ICE=m
+CONFIG_BNXT=m
+CONFIG_MLX5_CORE=m
+CONFIG_MLX5_CORE_EN=y
 # Disks for the ZFS pool (§2.10.5), as modules, loaded before the import.
 # sd_mod, virtio_blk and virtio_scsi are already built in.
 CONFIG_BLK_DEV_NVME=m
